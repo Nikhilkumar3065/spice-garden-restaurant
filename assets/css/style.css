@@ -1,0 +1,529 @@
+/* Spice Garden Restaurant */
+
+:root {
+    --primary: #a44525;
+    --primary-dark: #82351c;
+    --dark: #38251c;
+    --text: #43362e;
+    --muted: #79665b;
+    --light: #fffaf3;
+    --soft: #fff0df;
+    --border: #ead7c5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+.container {
+    width: min(1120px, 92%);
+    margin: auto;
+}
+
+img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+h1,
+h2,
+h3 {
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
+    color: var(--dark);
+    letter-spacing: -1.5px;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    color: var(--dark);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin-bottom: 14px;
+}
+
+/* Top bar */
+
+.top-bar {
+    background: var(--dark);
+    color: white;
+    padding: 8px 0;
+    font-size: 13px;
+}
+
+.top-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+/* Navigation */
+
+header {
+    background: var(--light);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 80px;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.logo span {
+    color: var(--primary);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    font-weight: 600;
+    font-size: 15px;
+}
+
+nav a.active,
+nav a:hover {
+    color: var(--primary);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    font-size: 28px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-weight: 650;
+    font-size: 15px;
+    border: 1px solid var(--primary);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn:hover {
+    background: var(--primary-dark);
+    color: white;
+}
+
+.btn.outline {
+    background: transparent;
+    color: var(--primary);
+}
+
+.btn.outline:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* Hero */
+
+.hero {
+    background: var(--soft);
+    padding: 75px 0;
+}
+
+.hero-grid,
+.split,
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 45px;
+}
+
+.hero img,
+.split img {
+    border-radius: 20px;
+    aspect-ratio: 5 / 4;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+/* Page banner */
+
+.banner {
+    padding: 65px 0;
+    background: var(--soft);
+}
+
+.banner h1 {
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+}
+
+.banner p {
+    color: var(--muted);
+    max-width: 650px;
+}
+
+/* Sections */
+
+.section {
+    padding: 70px 0;
+}
+
+.section.soft {
+    background: var(--soft);
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading p {
+    color: var(--muted);
+}
+
+.center {
+    text-align: center;
+    margin-top: 30px;
+}
+
+/* Food and gallery cards */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.card {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 24px #38251c15;
+}
+
+.card img {
+    aspect-ratio: 16 / 10;
+}
+
+.card-body {
+    padding: 24px;
+}
+
+.card-body p {
+    color: var(--muted);
+}
+
+.card-body .price {
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 0;
+}
+
+.menu-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.menu-item:last-child {
+    border-bottom: none;
+}
+
+.menu-item strong {
+    color: var(--primary);
+    white-space: nowrap;
+}
+
+/* Call to action */
+
+.cta {
+    background: var(--dark);
+    color: white;
+    padding: 42px 0;
+}
+
+.cta-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.cta h2 {
+    color: white;
+    margin-bottom: 8px;
+    font-size: 28px;
+}
+
+.cta p {
+    margin: 0;
+    color: #f5e2d2;
+}
+
+.cta .btn {
+    flex-shrink: 0;
+}
+
+/* Contact and reservation */
+
+.contact-grid {
+    align-items: start;
+}
+
+.panel {
+    background: var(--light);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.panel h2 {
+    font-size: 27px;
+}
+
+.contact-item {
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.contact-item h3 {
+    color: var(--primary);
+    margin-bottom: 8px;
+}
+
+.contact-item p {
+    margin-bottom: 5px;
+}
+
+.panel > .btn {
+    margin-top: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 650;
+    margin: 15px 0 5px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+form .btn {
+    margin-top: 20px;
+}
+
+.form-message {
+    color: #166534;
+    background: #dcfce7;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 15px;
+}
+
+.form-message:empty {
+    display: none;
+}
+
+/* Footer */
+
+footer {
+    background: var(--dark);
+    color: #f5e2d2;
+    padding: 45px 0 15px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 30px;
+}
+
+footer h3 {
+    color: white;
+}
+
+footer p,
+footer a {
+    font-size: 14px;
+}
+
+footer a {
+    display: block;
+    margin-bottom: 6px;
+}
+
+footer a:hover {
+    color: #ffb87c;
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #ffffff33;
+    padding: 18px 10px 0;
+    margin-top: 25px;
+    font-size: 13px;
+}
+
+/* Responsive design */
+
+@media (max-width: 800px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px 0;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .nav-btn {
+        display: none;
+    }
+
+    .hero-grid,
+    .split,
+    .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section,
+    .hero,
+    .banner {
+        padding: 45px 0;
+    }
+
+    .cta-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .top-content {
+        font-size: 11px;
+    }
+
+    .panel {
+        padding: 20px;
+    }
+
+}
